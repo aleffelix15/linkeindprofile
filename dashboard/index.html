@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALEF · Painel do LinkedIn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../brand/favicon.svg" />
+  <link rel="stylesheet" href="../brand/tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="../brand/logo-mark.svg" width="28" height="28" alt="" />ALEF</div>
+    <p class="mode" role="status"><strong>Somente leitura.</strong> Nada neste painel é enviado ao LinkedIn.</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h-ready">
+      <h1 id="h-ready">Prontidão do perfil</h1>
+      <p class="big"><span id="ready-count">0</span> de <span id="ready-total">0</span> itens confirmados</p>
+      <div class="bar" id="bar" role="img" aria-label="Distribuição por status"></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+
+    <section class="queue" aria-labelledby="h-queue">
+      <h2 id="h-queue">Alterações propostas</h2>
+      <p class="hint">Só itens confirmados entram aqui. Nada é enviado ao LinkedIn sem a sua aprovação.</p>
+      <div id="queue"></div>
+    </section>
+
+    <div class="cols">
+      <section id="sections" aria-label="Seções do perfil"></section>
+      <aside aria-labelledby="h-pend">
+        <h2 id="h-pend">O que falta confirmar</h2>
+        <ol id="pending" class="pending"></ol>
+      </aside>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

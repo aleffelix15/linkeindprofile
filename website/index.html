@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkedIn Profile Editor — browser-use MCP + Playwright MCP for Claude Code</title>
+  <meta name="description" content="Agent skill for editing LinkedIn profiles via browser-use MCP and Playwright MCP. Handles React synthetic events, typeahead inputs, and multi-step form flows." />
+  <meta property="og:title" content="LinkedIn Profile Editor" />
+  <meta property="og:description" content="browser-use MCP + Playwright MCP skill for LinkedIn's React SPA. Add experience, skills, edit entries — from Claude Code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://linkedin-editor.cocode.dk/" />
+  <meta property="og:image" content="https://linkedin-editor.cocode.dk/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://linkedin-editor.cocode.dk/assets/og-image.png" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://brand.cocode.dk/v1.css" />
+  <script type="module" src="https://brand.cocode.dk/v1.js"></script>
+</head>
+<body>
+
+  <!-- The cocode.dk family frame. Without JavaScript its child shows instead: a way home. -->
+  <cocode-head project="LinkedIn Profile Editor" accent="#f5a623" on-accent="#0d0d0d" dark>
+    <a href="https://cocode.dk">cocode.dk</a>
+  </cocode-head>
+
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-tag">Agent Skill · browser-use MCP · Playwright MCP · MIT</div>
+      <h1>Edit LinkedIn profiles<br><span class="accent">without breaking things.</span></h1>
+      <p class="hero-sub">
+        LinkedIn is a React SPA. <code>input.value =</code> is silently ignored.
+        Typeaheads need timed multi-step calls. This skill uses <strong>browser-use MCP</strong> for navigation and clicks,
+        and <strong>Playwright MCP</strong> for React form filling — so you don't have to debug the DOM every time.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/cocodedk/linkedin-profile-editor" target="_blank" rel="noreferrer">
+          <span class="btn-icon">⬡</span> View on GitHub
+        </a>
+        <a class="btn-ghost" href="#install">Install as skill →</a>
+      </div>
+
+      <div class="terminal-window">
+        <div class="term-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">claude — ~/0-projects</span>
+        </div>
+        <div class="term-body">
+          <p><span class="term-prompt">$</span> <span class="term-cmd">claude "add Python to my cocode.dk LinkedIn entry"</span></p>
+          <p class="term-out">Loading linkedin-profile-editor skill...</p>
+          <p class="term-out">browser_navigate → experience edit form</p>
+          <p class="term-out">browser_get_state → found Save button [idx 42]</p>
+          <p class="term-out">Running add-skill.js → <span class="term-ok">added: "Python"</span></p>
+          <p class="term-out">browser_click [42] → <span class="term-ok">saved</span></p>
+          <p class="term-out dim">✓ Done. Profile updated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="shell section">
+      <h2><span class="section-num">01</span> Why standard Playwright fails</h2>
+      <div class="problem-grid">
+        <article class="problem-card">
+          <div class="card-icon">⌁</div>
+          <h3>Navigation redirects</h3>
+          <p>Playwright's <code>browser_navigate</code> causes redirects on LinkedIn edit URLs. browser-use MCP's <code>browser_navigate</code> handles this correctly — it's the primary navigation driver in this skill.</p>
+        </article>
+        <article class="problem-card">
+          <div class="card-icon">⊘</div>
+          <h3>React ignores <code>.value =</code></h3>
+          <p>React maintains internal fiber state. Setting <code>input.value</code> directly has no effect. You need <code>nativeInputValueSetter</code> from the prototype chain plus dispatched synthetic events.</p>
+        </article>
+        <article class="problem-card">
+          <div class="card-icon">⏱</div>
+          <h3>Typeahead timing</h3>
+          <p>The company field fetches suggestions async. Type → wait → check → click. One synchronous call returns nothing. Scripts split this into 3 separate timed steps.</p>
+        </article>
+        <article class="problem-card">
+          <div class="card-icon">≡</div>
+          <h3>Identical-looking inputs</h3>
+          <p>The skill input and title input are visually identical in the DOM. Targeting the wrong one does nothing — or silently overwrites the wrong field. Scripts use precise placeholder selectors.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scripts" class="shell section">
+      <h2><span class="section-num">02</span> Scripts</h2>
+      <div class="script-table-wrap">
+        <table class="script-table">
+          <thead>
+            <tr>
+              <th>Script</th>
+              <th>Purpose</th>
+              <th>Params</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>inspect-dialog.js</code></td>
+              <td>Dump all fields, IDs, values, and buttons in the open dialog</td>
+              <td><span class="tag none">none</span></td>
+            </tr>
+            <tr>
+              <td><code>navigate-to-edit.js</code></td>
+              <td>Open the edit dialog for an existing experience entry</td>
+              <td><code>USERNAME</code> <code>ENTRY_ID</code></td>
+            </tr>
+            <tr>
+              <td><code>open-add-position.js</code></td>
+              <td>Navigate to experience page and open Add Position dialog</td>
+              <td><code>USERNAME</code></td>
+            </tr>
+            <tr>
+              <td><code>fill-position-form.js</code></td>
+              <td>Fill title, employment type, checkbox, and description</td>
+              <td><code>TITLE</code> <code>TYPE</code> <code>working</code> <code>DESC</code></td>
+            </tr>
+            <tr>
+              <td><code>fill-company-typeahead.js</code></td>
+              <td>Type company name and select from suggestions — 3 steps</td>
+              <td><code>COMPANY_NAME</code></td>
+            </tr>
+            <tr>
+              <td><code>fill-dates.js</code></td>
+              <td>Set start and end date selects</td>
+              <td><code>START_M</code> <code>START_Y</code> <code>END_M</code> <code>END_Y</code></td>
+            </tr>
+            <tr>
+              <td><code>add-skill.js</code></td>
+              <td>Add one skill to an entry — run once per skill</td>
+              <td><code>SKILL_NAME</code></td>
+            </tr>
+            <tr>
+              <td><code>save.js</code></td>
+              <td>Save the dialog — tries XPath, text match, aria-label</td>
+              <td><span class="tag none">none</span></td>
+            </tr>
+            <tr>
+              <td><code>delete-entry.js</code></td>
+              <td>Delete an entry via the edit form — 3 steps</td>
+              <td><code>USERNAME</code> <code>ENTRY_ID</code></td>
+            </tr>
+            <tr>
+              <td><code>post-company-update.js</code></td>
+              <td>Post a text update to a company page — 4 steps</td>
+              <td><code>COMPANY_ID</code> <code>POST_TEXT</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="emp-types">
+        <h3>Employment type values</h3>
+        <p class="dim-text">LinkedIn stores these as numeric IDs. Pass the number as a string to <code>fill-position-form.js</code>.</p>
+        <div class="type-grid">
+          <div class="type-badge"><code>2</code> Contract</div>
+          <div class="type-badge"><code>12</code> Full-time</div>
+          <div class="type-badge"><code>11</code> Part-time</div>
+          <div class="type-badge"><code>3</code> Self-employed</div>
+          <div class="type-badge"><code>20</code> Freelance</div>
+          <div class="type-badge"><code>18</code> Internship</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" class="shell section">
+      <h2><span class="section-num">03</span> Workflows</h2>
+      <div class="workflow-grid">
+        <div class="workflow-card">
+          <h3>Add new experience entry</h3>
+          <ol class="flow-list">
+            <li><code>browser_navigate</code> <span class="step-note">→ /details/experience/</span></li>
+            <li><code>browser_get_state</code> + <code>browser_click</code> <span class="step-note">click + button</span></li>
+            <li><code>browser_get_state</code> + <code>browser_click</code> <span class="step-note">click "Add position"</span></li>
+            <li><code>inspect-dialog.js</code> <span class="step-note">verify dialog opened</span></li>
+            <li><code>fill-position-form.js</code> <span class="step-note">title, type, description</span></li>
+            <li><code>fill-company-typeahead.js</code> <span class="step-note">3 steps with wait</span></li>
+            <li><code>fill-dates.js</code> <span class="step-note">start and end dates</span></li>
+            <li><code>browser_get_state</code> + <code>browser_click</code> <span class="step-note">click Save</span></li>
+            <li><code>add-skill.js</code> <span class="step-note">× N — once per skill</span></li>
+          </ol>
+        </div>
+        <div>
+          <div class="workflow-card" style="margin-bottom: 16px;">
+            <h3>Edit existing entry</h3>
+            <ol class="flow-list">
+              <li><code>browser_navigate</code> <span class="step-note">→ /edit/forms/ENTRY_ID/</span></li>
+              <li><code>inspect-dialog.js</code> <span class="step-note">verify fields</span></li>
+              <li><span class="step-note">run whichever fill scripts you need</span></li>
+              <li><code>browser_get_state</code> + <code>browser_click</code> <span class="step-note">click Save</span></li>
+            </ol>
+          </div>
+          <div class="workflow-card">
+            <h3>Delete an entry</h3>
+            <ol class="flow-list">
+              <li><code>browser_navigate</code> <span class="step-note">→ /edit/forms/ENTRY_ID/</span></li>
+              <li><code>delete-entry.js</code> <span class="step-note">step 2 — click Delete</span></li>
+              <li><code>delete-entry.js</code> <span class="step-note">step 3 — confirm</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="find-ids">
+        <h3>Finding entry IDs</h3>
+        <p class="dim-text">Run this on the experience page to list all entry IDs:</p>
+        <pre class="code-block">(() =&gt; {
+  return Array.from(document.querySelectorAll('a[href*="/edit/forms/"]'))
+    .map(l =&gt; l.href).join('\n');
+})()</pre>
+        <p class="dim-text">Or take a screenshot — pencil buttons link to URLs that contain the ID.</p>
+      </div>
+    </section>
+
+    <section id="install" class="shell section">
+      <h2><span class="section-num">04</span> Install as an agent skill</h2>
+      <p class="dim-text">Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Roo, and more. Installs to all detected agents automatically:</p>
+      <pre class="code-block">npx add-skill cocodedk/linkedin-profile-editor</pre>
+      <p class="dim-text" style="margin-top: 8px;">Or target a specific agent:</p>
+      <pre class="code-block">npx add-skill cocodedk/linkedin-profile-editor --agent claude
+npx add-skill cocodedk/linkedin-profile-editor --agent codex</pre>
+      <p class="dim-text" style="margin-top: 16px;">Then just ask your agent: <em>"add Python to my LinkedIn cocode.dk entry"</em> — no boilerplate, no DOM debugging.</p>
+
+      <div class="rules-grid">
+        <div class="rule">
+          <span class="rule-num">R1</span>
+          <div>
+            <strong>browser-use for navigation</strong>
+            <p>Use browser-use MCP's <code>browser_navigate</code> for all URLs. It handles LinkedIn redirects correctly. Playwright's <code>browser_navigate</code> does not.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-num">R2</span>
+          <div>
+            <strong>Get state before every click</strong>
+            <p>Run <code>browser_get_state</code> immediately before <code>browser_click</code>. Element indices shift after any DOM mutation — dialog open, typeahead appearing, etc.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-num">R3</span>
+          <div>
+            <strong>Always use the scripts for forms</strong>
+            <p>Never write React form logic inline. Scripts handle <code>nativeInputValueSetter</code> + synthetic events. Inline code will be silently ignored by React.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section about-section">
+      <div class="about-inner">
+        <p>Built by <a href="https://cocode.dk" target="_blank" rel="noreferrer">Babak Bandpey</a> while automating a job search workflow with Claude Code. LinkedIn breaks enough standard Playwright patterns that the fixes are worth sharing.</p>
+        <div class="about-links">
+          <a href="https://github.com/cocodedk/linkedin-profile-editor" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/cocodedk" target="_blank" rel="noreferrer">@cocodedk</a>
+          <a href="https://cocode.dk" target="_blank" rel="noreferrer">cocode.dk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <span>MIT License</span>
+  </footer>
+
+  <cocode-foot repo="cocodedk/linkedin-profile-editor" dark>
+    <a href="https://cocode.dk">cocode.dk</a>
+  </cocode-foot>
+
+  <script>
+    // Staggered reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.problem-card, .workflow-card, .rule, .find-ids, .emp-types, .script-table-wrap, .terminal-window').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

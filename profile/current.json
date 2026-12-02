@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "note": "Snapshot do perfil ATUAL no LinkedIn. Preencha manualmente ou por leitura somente-leitura (extração). Campo ausente = desconhecido."
+  },
+  "headline": {
+    "status": "needs_confirmation",
+    "value": null
+  },
+  "about": {
+    "status": "needs_confirmation",
+    "value": null
+  },
+  "location": {
+    "status": "needs_confirmation",
+    "value": null
+  },
+  "customUrl": {
+    "status": "confirmed",
+    "value": "alef-felix-teixeira"
+  },
+  "education": [],
+  "experience": [],
+  "skills": [],
+  "projects": [],
+  "certifications": []
+}

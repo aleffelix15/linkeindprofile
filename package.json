@@ -1,0 +1,13 @@
+{
+  "name": "alef-linkedin-os",
+  "version": "1.0.1",
+  "private": true,
+  "description": "ALEF — gerenciamento do perfil do LinkedIn com aprovação obrigatória (fork de linkedin-profile-editor, Apache-2.0)",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node --test tests/",
+    "validate": "node scripts/validate-profile.js",
+    "check:readonly": "node scripts/check-readonly.js",
+    "build": "node scripts/build-dashboard.js"
+  }
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: ['**']
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Validate skill and readme files exist
+        run: |
+          echo "Checking required files..."
+          [ -f "SKILL.md" ] && echo "✓ SKILL.md" || (echo "✗ SKILL.md missing" && exit 1)
+          [ -f "README.md" ] && echo "✓ README.md" || (echo "✗ README.md missing" && exit 1)
+          [ -f "SAFETY.md" ] && echo "✓ SAFETY.md" || (echo "✗ SAFETY.md missing" && exit 1)
+          echo "Validation complete."
+
+      - name: Syntax-check scripts
+        run: for f in scripts/*.js dashboard/app.js; do node --check "$f"; done
+
+      - name: Validate profile (no Java, no Hub Harmony, statuses)
+        run: node scripts/validate-profile.js
+
+      - name: Read-only scripts must not write
+        run: node scripts/check-readonly.js
+
+      - name: Tests
+        run: node --test tests/
+
+      - name: Dashboard data and queue are up to date
+        run: |
+          node scripts/build-dashboard.js
+          git diff --exit-code -- dashboard/data.js profile/queue.json

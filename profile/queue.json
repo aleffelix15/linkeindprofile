@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "location",
+      "before": null,
+      "after": "Senador Canedo, Goiás, Brasil",
+      "hash": "6573dc876c",
+      "status": "draft"
+    },
+    {
+      "id": "education:UNIALFA",
+      "before": null,
+      "after": "UNIALFA · Engenharia de Software · Presencial · 2026 · 2º semestre de 2026",
+      "hash": "50c5d6fb4b",
+      "status": "draft"
+    },
+    {
+      "id": "experience:Softys",
+      "before": null,
+      "after": "Softys · Auxiliar de Logística · 2025-02 · 2025-09",
+      "hash": "a2c05dd19f",
+      "status": "draft"
+    },
+    {
+      "id": "experience:IMEC",
+      "before": null,
+      "after": "IMEC · Estagiário · 2024-04 · 2024-12 · Recepção, telemarketing, agendamento, faturamento, exames e guias.",
+      "hash": "3182cae638",
+      "status": "draft"
+    },
+    {
+      "id": "skills:React",
+      "before": null,
+      "after": "React · utilização em projetos",
+      "hash": "196e6c4d94",
+      "status": "draft"
+    },
+    {
+      "id": "skills:Vite",
+      "before": null,
+      "after": "Vite · utilização em projetos",
+      "hash": "4b396a9ff1",
+      "status": "draft"
+    },
+    {
+      "id": "skills:Git",
+      "before": null,
+      "after": "Git · utilização em projetos",
+      "hash": "1c28086faf",
+      "status": "draft"
+    },
+    {
+      "id": "skills:GitHub",
+      "before": null,
+      "after": "GitHub · utilização em projetos",
+      "hash": "d6a6a22e23",
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+/* ALEF — tokens da marca. Fonte única de cores e tipografia (ver brand/BRAND.md). */
+:root {
+  --bg: #080f1c;          /* azul profundo: fundos */
+  --surface: #0d1830;     /* derivado do fundo: superfícies */
+  --line: #1c2c4a;        /* divisores */
+  --text: #ffffff;        /* texto principal */
+  --muted: #92a6c8;       /* texto secundário (7.8:1 sobre o fundo) */
+  --blue: #367bff;        /* azul principal: destaque e preenchimento */
+  --blue-text: #8db4ff;   /* azul legível para texto pequeno (9.2:1) */
+  --cyan: #65d5ff;        /* ciano: acento pontual (≤10% da área) */
+  --amber: #e8b04a;       /* estado "falta confirmar" (fora da paleta da marca; só semântico) */
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
