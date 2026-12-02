@@ -160,7 +160,7 @@ window.ALEF_PROFILE = {
       "description": null,
       "role": null,
       "stack": [],
-      "note": "Faltam descrição funcional, seu papel e as tecnologias exatas."
+      "note": "Faltam seu papel e a confirmação da descrição. Evidência pública (README, package.json): loja online e landing page de uma marca de streetwear cristã chamada VERSO (README escrito como especificação; não confirmei o que está implementado). Stack no package.json: React 19, TypeScript, TanStack Start/Router, Vite, Tailwind CSS 4, Three.js (React Three Fiber), Framer Motion, SDK do Mercado Pago, Vitest. A demo informada (verso-sable.vercel.app) retornou 404; o repositório indica verso-puce.vercel.app. Confirmar qual é a URL correta."
     },
     {
       "status": "needs_confirmation",
@@ -170,7 +170,7 @@ window.ALEF_PROFILE = {
       "description": null,
       "role": null,
       "stack": [],
-      "note": "Faltam descrição funcional e seu papel. Não afirmar vínculo institucional com o CIEE sem confirmação."
+      "note": "Faltam seu papel e a confirmação da descrição. Evidência pública (README, package.json): plataforma web interativa e educativa sobre conscientização, identificação e prevenção da violência contra a mulher, com simulações narrativas e painéis de dados. Stack no package.json: React 18, Vite 5, Tailwind CSS 3, lucide-react, deploy na Vercel (decode-ochre.vercel.app, link do repositório). Não encontrei menção a Agosto Lilás nem CIEE nas páginas lidas; manter como contexto informado por você e não afirmar vínculo institucional sem confirmação."
     }
   ],
   "courses": [

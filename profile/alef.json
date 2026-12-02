@@ -2,7 +2,11 @@
   "_meta": {
     "owner": "Álef Felix Teixeira",
     "brand": "ALEF",
-    "statuses": ["confirmed", "draft", "needs_confirmation"],
+    "statuses": [
+      "confirmed",
+      "draft",
+      "needs_confirmation"
+    ],
     "dataProvidedByOwner": "2026-12-01",
     "rule": "Only 'confirmed' fields may be applied to LinkedIn, and only after per-item approval (SAFETY.md)."
   },
@@ -19,11 +23,25 @@
     "value": "Estudante de Engenharia de Software na UNIALFA, em Senador Canedo (GO). Desenvolvo projetos web e exploro tecnologia e inteligência artificial para construir soluções digitais. Busco estágio na área de tecnologia e oportunidades de entrada em TI, e estou aberto a projetos freelance e a conversas com profissionais e empresas da área.",
     "note": "Rascunho sem afirmações novas; aguardando aprovação. Mencionar projetos específicos só depois de confirmar Verso e DECODE."
   },
-  "location": { "status": "confirmed", "value": "Senador Canedo, Goiás, Brasil" },
-  "customUrl": { "status": "confirmed", "value": "alef-felix-teixeira" },
+  "location": {
+    "status": "confirmed",
+    "value": "Senador Canedo, Goiás, Brasil"
+  },
+  "customUrl": {
+    "status": "confirmed",
+    "value": "alef-felix-teixeira"
+  },
   "links": [
-    { "status": "confirmed", "label": "LinkedIn", "value": "https://www.linkedin.com/in/alef-felix-teixeira/" },
-    { "status": "confirmed", "label": "GitHub", "value": "https://github.com/aleffelix15" }
+    {
+      "status": "confirmed",
+      "label": "LinkedIn",
+      "value": "https://www.linkedin.com/in/alef-felix-teixeira/"
+    },
+    {
+      "status": "confirmed",
+      "label": "GitHub",
+      "value": "https://github.com/aleffelix15"
+    }
   ],
   "education": [
     {
@@ -70,17 +88,68 @@
     }
   ],
   "skills": [
-    { "status": "confirmed", "name": "React", "level": "utilização em projetos" },
-    { "status": "confirmed", "name": "Vite", "level": "utilização em projetos" },
-    { "status": "confirmed", "name": "Git", "level": "utilização em projetos" },
-    { "status": "confirmed", "name": "GitHub", "level": "utilização em projetos" },
-    { "status": "needs_confirmation", "name": "HTML", "level": null, "note": "Confirmar nível." },
-    { "status": "needs_confirmation", "name": "CSS", "level": null, "note": "Confirmar nível." },
-    { "status": "needs_confirmation", "name": "JavaScript", "level": null, "note": "Confirmar nível." },
-    { "status": "needs_confirmation", "name": "Three.js", "level": "experimentação em projeto", "note": "Decidir se entra na lista de competências." },
-    { "status": "needs_confirmation", "name": "Next.js", "level": null, "note": "Utilizado ou planejado? Confirmar antes de listar." },
-    { "status": "needs_confirmation", "name": "Python", "level": null, "note": "Utilizado ou planejado no backend? Confirmar antes de listar." },
-    { "status": "needs_confirmation", "name": "Inteligência artificial", "level": "uso de ferramentas no desenvolvimento e na produtividade", "note": "Confirmar como descrever sem sugerir domínio avançado." }
+    {
+      "status": "confirmed",
+      "name": "React",
+      "level": "utilização em projetos"
+    },
+    {
+      "status": "confirmed",
+      "name": "Vite",
+      "level": "utilização em projetos"
+    },
+    {
+      "status": "confirmed",
+      "name": "Git",
+      "level": "utilização em projetos"
+    },
+    {
+      "status": "confirmed",
+      "name": "GitHub",
+      "level": "utilização em projetos"
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "HTML",
+      "level": null,
+      "note": "Confirmar nível."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "CSS",
+      "level": null,
+      "note": "Confirmar nível."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "JavaScript",
+      "level": null,
+      "note": "Confirmar nível."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Three.js",
+      "level": "experimentação em projeto",
+      "note": "Decidir se entra na lista de competências."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Next.js",
+      "level": null,
+      "note": "Utilizado ou planejado? Confirmar antes de listar."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Python",
+      "level": null,
+      "note": "Utilizado ou planejado no backend? Confirmar antes de listar."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Inteligência artificial",
+      "level": "uso de ferramentas no desenvolvimento e na produtividade",
+      "note": "Confirmar como descrever sem sugerir domínio avançado."
+    }
   ],
   "projects": [
     {
@@ -91,7 +160,7 @@
       "description": null,
       "role": null,
       "stack": [],
-      "note": "Faltam descrição funcional, seu papel e as tecnologias exatas."
+      "note": "Faltam seu papel e a confirmação da descrição. Evidência pública (README, package.json): loja online e landing page de uma marca de streetwear cristã chamada VERSO (README escrito como especificação; não confirmei o que está implementado). Stack no package.json: React 19, TypeScript, TanStack Start/Router, Vite, Tailwind CSS 4, Three.js (React Three Fiber), Framer Motion, SDK do Mercado Pago, Vitest. A demo informada (verso-sable.vercel.app) retornou 404; o repositório indica verso-puce.vercel.app. Confirmar qual é a URL correta."
     },
     {
       "status": "needs_confirmation",
@@ -101,15 +170,47 @@
       "description": null,
       "role": null,
       "stack": [],
-      "note": "Faltam descrição funcional e seu papel. Não afirmar vínculo institucional com o CIEE sem confirmação."
+      "note": "Faltam seu papel e a confirmação da descrição. Evidência pública (README, package.json): plataforma web interativa e educativa sobre conscientização, identificação e prevenção da violência contra a mulher, com simulações narrativas e painéis de dados. Stack no package.json: React 18, Vite 5, Tailwind CSS 3, lucide-react, deploy na Vercel (decode-ochre.vercel.app, link do repositório). Não encontrei menção a Agosto Lilás nem CIEE nas páginas lidas; manter como contexto informado por você e não afirmar vínculo institucional sem confirmação."
     }
   ],
   "courses": [
-    { "status": "needs_confirmation", "name": "GitHub", "category": "em andamento", "issuer": null, "date": null },
-    { "status": "needs_confirmation", "name": "Cibersegurança", "category": "a classificar", "issuer": "SENAI", "date": null, "note": "Informar se concluído e a data." },
-    { "status": "needs_confirmation", "name": "Informática Avançada", "category": "a classificar", "issuer": null, "date": null },
-    { "status": "needs_confirmation", "name": "Excel Avançado", "category": "a classificar", "issuer": null, "date": null },
-    { "status": "needs_confirmation", "name": "Curso de Java", "category": "a classificar", "issuer": null, "date": null, "note": "Pode constar como curso, nunca como competência." }
+    {
+      "status": "needs_confirmation",
+      "name": "GitHub",
+      "category": "em andamento",
+      "issuer": null,
+      "date": null
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Cibersegurança",
+      "category": "a classificar",
+      "issuer": "SENAI",
+      "date": null,
+      "note": "Informar se concluído e a data."
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Informática Avançada",
+      "category": "a classificar",
+      "issuer": null,
+      "date": null
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Excel Avançado",
+      "category": "a classificar",
+      "issuer": null,
+      "date": null
+    },
+    {
+      "status": "needs_confirmation",
+      "name": "Curso de Java",
+      "category": "a classificar",
+      "issuer": null,
+      "date": null,
+      "note": "Pode constar como curso, nunca como competência."
+    }
   ],
   "certifications": [],
   "strategy": {
@@ -121,7 +222,11 @@
       "Desenvolver projetos freelance e soluções digitais para empresas",
       "Construir networking com profissionais e empresas de tecnologia"
     ],
-    "locations": ["Goiânia (GO)", "Senador Canedo (GO)", "Remoto no Brasil"],
+    "locations": [
+      "Goiânia (GO)",
+      "Senador Canedo (GO)",
+      "Remoto no Brasil"
+    ],
     "rules": [
       "Não se apresentar como engenheiro de software formado nem como desenvolvedor sênior",
       "Não apresentar tecnologias como domínio avançado sem confirmação",
